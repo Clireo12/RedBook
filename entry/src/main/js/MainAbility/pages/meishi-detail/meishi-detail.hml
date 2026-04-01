@@ -1,0 +1,14 @@
+<div class="detail-container">
+<!-- 顶部返回和头像 -->
+    <div class="detail-header">
+        <image src="../images/back.png" onclick="goBack" class="back-button"></image>
+        <image class="header-touxiang" src="../images/touxiang5.jpg"></image>
+        <text class="header-id">EACHCAKE壹吃</text>
+        <button class="guanzhu" value="关注"></button>
+    </div>
+    <div class="detail-image">
+        <image src="../images/tuijian-item5.jpg"></image>
+    </div>
+    <text class="detail-text">冬天的氛围感来了！！</text>
+    <image class="comment" src="../images/comment.jpg"></image>
+</div>

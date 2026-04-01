@@ -1,0 +1,16 @@
+<div class="container">
+    <text class="login-text">小绿书</text>
+    <image src="../images/in.png" class="login-image"></image>
+<!--    输入用户名和密码-->
+    <div class="login">
+        <input class="input1" type="text" placeholder="用户名/手机号/邮箱" onchange="Inputusername" ></input>
+        <input class="input2" type="password" placeholder="请输入密码" onchange="Inputpassword" ></input>
+    </div>
+<!-- 显示消息 -->
+    <text class="message">{{message}}</text>
+<!--    登录按钮和注册按钮-->
+    <div class="button">
+        <button onclick="login" >登录</button>
+        <button onclick="register">注册</button>
+    </div>
+</div>

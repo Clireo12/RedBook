@@ -1,0 +1,11 @@
+<div class="container" onclick="routerEvent">
+    <stack>
+        <div class="container-img">
+            <image src="/common/tuijian-item2.jpg" class="bg-img"></image>
+        </div>
+        <div class="container-inner">
+            <text class="title">{{title}}</text>
+            <text class="detail-text" onclick="messageEvent">{{detail}}</text>
+        </div>
+    </stack>
+</div>

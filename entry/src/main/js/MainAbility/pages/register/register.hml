@@ -1,0 +1,16 @@
+<div class="container">
+    <image class="register-img" src="../images/in.png"></image>
+<!--    注册-->
+    <div class="build">
+        <input class="input1" type="text" placeholder="用户名" @change="Inputusername" ></input>
+        <input class="input2" type="text" placeholder="请输入密码" @change="Inputpassword1" ></input>
+        <input class="input2" type="text" placeholder="请重新输入密码" @change="Inputpassword2" ></input>
+    </div>
+<!-- 显示消息 -->
+    <text class="message">{{message}}</text>
+<!--    注册按钮和返回登录界面按钮-->
+    <div class="button">
+        <button value="注册" onclick="register"></button>
+        <button class="login" value="返回"  onclick="launch"></button>
+    </div>
+</div>

@@ -1,0 +1,437 @@
+<div class="container">
+<!--    底部工具栏-->
+<!--    switchToolbar函数传入当前点击的toolbar-item索引，active状态会被更新为toolbar-item索引，根据active状态的变化显示页面-->
+    <div class="toolbar">
+        <toolbar style="position: fixed; bottom: 0%; width: 100%;">
+            <toolbar-item for="item in itemList" value="{{item.option}}"
+                          icon="{{item.icon}}"  @click='switchToolbar($idx)'
+                          style="color: {{active==$idx?'black':'black'}};
+                                  background-color: {{active==$idx?'#f5f5f9':'white'}}; " >
+            </toolbar-item>
+        </toolbar>
+    </div>
+<!--    首页-->
+    <div class="content1" show="{{active===0}}" >
+    <!--    顶部选项卡-->
+        <tabs>
+            <tab-bar>
+                <text class="tab-bar-text">关注</text>
+                <text class="tab-bar-text">发现</text>
+                <text class="tab-bar-text">附近</text>
+            </tab-bar>
+            <tab-content class="tabContent">
+            <!-- 关注-->
+                <div class="guanzhu">
+                    <text class="guanzhu-text">还没有关注的人呢</text>
+                </div>
+            <!-- 发现-->
+                <div class="faxian">
+                <!-- 发现-顶部导航容器组件-->
+                    <div class="daohang">
+                        <list class="daohanglist" scrollbar="off">
+                            <list-item class="daohanglistitem" onclick="setTab('推荐')">
+                                <button>推荐</button>
+                            </list-item>
+                            <list-item class="daohanglistitem" onclick="setTab('视频')">
+                                <button>视频</button>
+                            </list-item>
+                            <list-item class="daohanglistitem" onclick="setTab('直播')">
+                                <button>直播</button>
+                            </list-item>
+                            <list-item class="daohanglistitem" onclick="setTab('美食')">
+                                <button>美食</button>
+                            </list-item>
+                            <list-item class="daohanglistitem" onclick="setTab('穿搭')">
+                                <button>穿搭</button>
+                            </list-item>
+                            <list-item class="daohanglistitem" onclick="setTab('壁纸')">
+                                <button>壁纸</button>
+                            </list-item>
+                            <list-item class="daohanglistitem" onclick="setTab('学习')">
+                                <button>学习</button>
+                            </list-item>
+                            <list-item class="daohanglistitem" onclick="setTab('艺术')">
+                                <button>艺术</button>
+                            </list-item>
+                        </list>
+                    </div>
+                <!-- 发现-内容-->
+                    <div class="neirong">
+                    <!-- 推荐内容 -->
+                        <div class="tuijian-content" show="{{currentTab === '推荐'}}">
+                            <list class="tuijian-listitems" scrollbar="on">
+
+                                <list-item class="tuijian-items">
+                                    <div class="tuijian-row">
+
+                                        <div class="tuijian-row-items">
+                                            <image class="tuijian-image" src="../images/tuijian-item1.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">会所概念·借光</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang1.jpg"></image>
+                                                    <text class="id">LongDesign</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">5131</text>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="tuijian-row-items">
+                                            <image class="tuijian-image" src="../images/tuijian-item2.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">“关于厦门冬天的海”</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang2.jpg"></image>
+                                                    <text class="id">祝星</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">5683</text>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </list-item>
+
+                                <list-item class="tuijian-items">
+                                    <div class="tuijian-row">
+
+                                        <div class="tuijian-row-items">
+                                            <image class="tuijian-image" src="../images/tuijian-item3.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">“祝你像山，负起层层落雪与重重荒诞”</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang3.jpg"></image>
+                                                    <text class="id">季迟夏</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">6256</text>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="tuijian-row-items">
+                                            <image class="tuijian-image" src="../images/tuijian-item4.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">2025跨年蛋糕</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang4.jpg"></image>
+                                                    <text class="id">冰美式cake</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">4.3w</text>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </list-item>
+
+                                <list-item class="tuijian-items">
+                                    <div class="tuijian-row">
+
+                                        <div class="tuijian-row-items">
+                                            <image class="tuijian-image" src="../images/tuijian-item5.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">冬天的氛围感来了！！</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang5.jpg"></image>
+                                                    <text class="id">EACHCAKE壹吃</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">2304</text>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="tuijian-row-items">
+                                            <image class="tuijian-image" src="../images/tuijian-item6.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">“他一句话，我便等他十年”</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang6.jpg"></image>
+                                                    <text class="id">星语</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">3135</text>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </list-item>
+
+                                <list-item class="tuijian-items">
+                                    <div class="tuijian-row">
+
+                                        <div class="tuijian-row-items">
+                                            <image class="tuijian-image" src="../images/tuijian-item8.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">陪我度过夏天的漂亮裙子</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang8.jpg"></image>
+                                                    <text class="id">圆脸脸酱</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">1.0w</text>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="tuijian-row-items">
+                                            <image class="tuijian-image" src="../images/tuijian-item7.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">壁纸</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang7.jpg"></image>
+                                                    <text class="id">小贝果</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">1519</text>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </list-item>
+
+                            </list>
+
+                        </div>
+                    <!-- 视频内容 -->
+                        <div class="shipin-content" show="{{currentTab === '视频'}}">
+                            <image src="../images/shipin.jpg"></image>
+                        </div>
+                    <!-- 直播内容 -->
+                        <div class="zhibo-content" show="{{currentTab === '直播'}}">
+                            <image src="../images/zhibo.jpg"></image>
+                        </div>
+                    <!-- 美食内容 -->
+                        <div class="meishi-content" show="{{currentTab === '美食'}}">
+                            <list class="tuijian-listitems" scrollbar="on">
+                                <list-item class="tuijian-items" onclick="goToDetail">
+                                    <div class="tuijian-row">
+
+                                        <div class="tuijian-row-items" >
+                                            <image class="tuijian-image" src="../images/tuijian-item5.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">冬天的氛围感来了！！</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang5.jpg"></image>
+                                                    <text class="id">EACHCAKE壹吃</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">2304</text>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>>
+                                </list-item>
+                            </list>
+                        </div>
+                    <!-- 穿搭内容 -->
+                        <div class="chuanda-content" show="{{currentTab === '穿搭'}}">
+                            <list class="tuijian-listitems" scrollbar="on">
+                                <list-item class="tuijian-items">
+                                    <div class="tuijian-row">
+
+                                        <div class="tuijian-row-items">
+                                            <image class="tuijian-image" src="../images/tuijian-item8.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">陪我度过夏天的漂亮裙子</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang8.jpg"></image>
+                                                    <text class="id">圆脸脸酱</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">1.0w</text>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </list-item>
+                            </list>
+                        </div>
+                    <!-- 壁纸内容 -->
+                        <div class="bizhi-content" show="{{currentTab === '壁纸'}}">
+                            <list class="tuijian-listitems" scrollbar="on">
+                                <list-item class="tuijian-items">
+                                    <div class="tuijian-row">
+
+                                        <div class="tuijian-row-items">
+                                            <image class="tuijian-image" src="../images/tuijian-item7.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">壁纸</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang7.jpg"></image>
+                                                    <text class="id">小贝果</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">1519</text>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </list-item>
+                            </list>
+                        </div>
+                    <!-- 学习内容 -->
+                        <div class="xuexi-content" show="{{currentTab === '学习'}}">
+                            <list class="tuijian-listitems" scrollbar="on">
+                                <list-item class="tuijian-items">
+                                    <div class="tuijian-row">
+
+                                        <div class="tuijian-row-items">
+                                            <image class="tuijian-image" src="../images/tuijian-item3.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">“祝你像山，负起层层落雪与重重荒诞”</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang3.jpg"></image>
+                                                    <text class="id">季迟夏</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">6256</text>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </list-item>
+                            </list>
+                        </div>
+                    <!-- 艺术内容 -->
+                        <div class="yishu-content" show="{{currentTab === '艺术'}}">
+                            <list class="tuijian-listitems" scrollbar="on">
+                                <list-item class="tuijian-items">
+                                    <div class="tuijian-row">
+
+                                        <div class="tuijian-row-items">
+                                            <image class="tuijian-image" src="../images/tuijian-item1.jpg"></image>
+                                        <!-- 推荐列表项 -->
+                                            <div class="tuijian-list">
+                                                <text class="tuijian-text">会所概念·借光</text>
+                                                <div class="yonghu">
+                                                    <image class="touxiang" src="../images/touxiang1.jpg"></image>
+                                                    <text class="id">LongDesign</text>
+                                                    <image class="xin" src="../images/xin.png"></image>
+                                                    <text class="zan">5131</text>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </list-item>
+                            </list>
+                        </div>
+                    </div>
+                </div>
+            <!-- 附近-->
+                <div class="fujin">
+                    <text>这是附近页面</text>
+                </div>
+            </tab-content>
+        </tabs>
+    </div>>
+
+<!--    购物-->
+    <div class="content2" show="{{active==1}}">
+        <image src="../images/gouwu.jpg"></image>
+    </div>
+<!--    发布-->
+    <div class="content3" show="{{active==2}}">
+        <text>这是发布页面</text>
+    </div>
+<!--    消息-->
+    <div class="content4" show="{{active==3}}">
+        <image src="../images/xiaoxi.jpg"></image>
+    </div>
+
+<!--    我-->
+    <div class="content5" show="{{active==4}}">
+    <!--        上面的图片-->
+        <div class="wo-upimage">
+            <image src="../images/wo.jpg" class="wo-image"></image>
+        </div>
+    <!--        我-内容-->
+        <div class="wo-content">
+            <tabs class="wo-content-item">
+                <tab-bar>
+                    <text class="tab-bar-text">笔记</text>
+                    <text class="tab-bar-text">收藏</text>
+                    <text class="tab-bar-text">赞过</text>
+                </tab-bar>
+                <tab-content class="tabContent">
+                <!-- 笔记-->
+                    <div class="biji">
+                        <tabs>
+                            <tab-bar>
+                                <text class="tab-bar-text">公开</text>
+                                <text class="tab-bar-text">私密</text>
+                                <text class="tab-bar-text">合集</text>
+                            </tab-bar>
+                            <tab-content class="tabContent">
+                            <!-- 笔记-公开-->
+                                <div class="wo-content-div">
+                                    <image src="../images/biji-gongkai.jpg" class="wo-content-image"></image>
+                                    <text class="wo-content-text">分享你的搞笑日常</text>
+                                    <button value="去发布"></button>
+                                </div>
+                            <!-- 笔记-私密-->
+                                <div class="wo-content-div">
+                                    <image src="../images/biji-simi.jpg" class="wo-content-image"></image>
+                                    <text class="wo-content-text">没有任何私密笔记</text>
+                                </div>
+                            <!-- 笔记-合集-->
+                                <div class="wo-content-div">
+                                    <image src="../images/biji-simi.jpg" class="wo-content-image"></image>
+                                    <text class="wo-content-text">创建你的第一个合集</text>
+                                    <button value="去创建"></button>
+                                </div>
+                            </tab-content>
+                        </tabs>
+                    </div>
+                <!-- 收藏-->
+                    <div class="shoucang">
+                        <tabs>
+                            <tab-bar>
+                                <text class="tab-bar-text">笔记</text>
+                                <text class="tab-bar-text">专辑</text>
+                            </tab-bar>
+                            <tab-content class="tabContent">
+                            <!-- 收藏-笔记-->
+                                <div class="wo-content-div">
+                                    <image src="../images/biji-simi.jpg" class="wo-content-image"></image>
+                                    <text class="wo-content-text">你还没有收藏任何笔记哦</text>
+                                </div>
+                            <!-- 收藏-专辑-->
+                                <div class="wo-content-div">
+                                    <image src="../images/biji-gongkai.jpg" class="wo-content-image"></image>
+                                    <text class="wo-content-text">你还没有创建任何专辑哦</text>
+                                </div>
+                            </tab-content>
+                        </tabs>
+                    </div>
+                <!-- 赞过-->
+                    <div class="zanguo">
+                        <text class="wo-content-text">还没有赞过笔记哦</text>
+                    </div>
+                </tab-content>
+            </tabs>
+        </div>
+    <!--        退出-->
+        <div class="tuichu">
+            <dialog class="dialogClass" id="dialogId" oncancel="cancelDialog">
+                <div class="dialogDiv">
+                    <text class="tuichu-text">是否确认退出？</text>
+                    <button class="queding-button" value="确定" onclick="confirmClick"></button>
+                </div>
+            </dialog>
+            <button value="退出" class="tuichu-button" onclick="openDialog"></button>
+        </div>
+    </div>
+</div>

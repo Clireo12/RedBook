@@ -1,0 +1,21 @@
+{
+  "data": {
+    "title": "小绿书",
+    "detail": "咔嚓一下"
+  },
+  "actions": {
+    "routerEvent": {
+      "action": "router",
+      "abilityName": "com.example.myapplication.MainAbility",
+      "params": {
+        "message": "add detail"
+      }
+    },
+    "messageEvent": {
+      "action": "message",
+      "params": {
+        "message": "add detail"
+      }
+    }
+  }
+}

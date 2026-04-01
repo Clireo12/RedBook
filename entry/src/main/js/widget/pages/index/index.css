@@ -1,0 +1,42 @@
+.container{
+    flex-direction: column;
+    justify-content: center;
+/*    flex容器侧轴上的子元素-居中*/
+    align-items: center;
+}
+.bg-img{
+    flex-shrink: 0;
+    height: 100%;
+}
+.container-inner{
+    flex-direction: column;
+/*    主轴上子元素的排列方式，从尾部开始*/
+    justify-content: flex-end;
+/*    flex容器侧轴上的子元素-从上到下*/
+    align-items: flex-start;
+    height: 100%;
+    width: 100%;
+    padding: 12px;
+}
+.title{
+/* 将标题放在右上角 */
+    position: absolute;
+    right:0px;
+    font-size: 14px;
+/*   粗体 */
+    font-weight: bold;
+    color: #ff7ee29e;
+/*    当文本的内容超过所在容器的宽度时，用省略号代替超出的部分*/
+    text-overflow: ellipsis;
+    max-lines: 1;
+}
+.detail-text{
+    font-size: 16px;
+    color: white;
+/*    透明度*/
+    opacity: 0.88;
+/*    当文本的内容超过所在容器的宽度时，用省略号代替超出的部分*/
+    text-overflow: ellipsis;
+    max-lines: 1;
+    margin-top: 6px;
+}

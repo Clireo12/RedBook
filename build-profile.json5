@@ -1,0 +1,41 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "storePassword": "00000018D72A6A965106DCE37AAAF5CE42C121E5A8E6E8669F34990A7187EACAB325AC4D0AA8A145",
+          "certpath": "C:/Users/34579/DevEcoStudioProjects/MyFirstFA/Certificate.cer",
+          "keyAlias": "MyFAKey",
+          "keyPassword": "00000018E5A1C0616DCCA64FA3590C0C6FF52092D7C5D25D0929AA77E56EB0FC32C912F7585613A3",
+          "profile": "C:/Users/34579/DevEcoStudioProjects/MyFirstFA/releaseProfileRelease.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:/Users/34579/DevEcoStudioProjects/MyFirstFA/myfirstfa.p12"
+        }
+      }
+    ],
+    "compileSdkVersion": 9,
+    "compatibleSdkVersion": 9,
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
